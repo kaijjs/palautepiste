@@ -1,0 +1,438 @@
+:root {
+  --color-primary: rgb(10, 61, 98);
+  --color-primary-hover: rgb(21, 76, 121);
+  --color-surface-tint: rgb(227, 241, 252);
+  --color-surface-soft: rgb(243, 248, 253);
+  --color-surface-page: rgb(249, 251, 254);
+  --color-surface-card: rgb(255, 255, 255);
+  --color-border: rgb(148, 188, 222);
+  --color-border-strong: rgb(10, 61, 98);
+  --color-accent: rgb(74, 163, 71);
+  --color-text: rgb(15, 32, 48);
+  --color-text-muted: rgb(54, 73, 92);
+  --color-text-inverse: rgb(255, 255, 255);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px 48px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-surface-page);
+}
+
+h1,
+h2,
+h3,
+legend {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  color: var(--color-primary);
+  line-height: 1.25;
+  margin-top: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Hyppylinkki ruudunlukijoille ja näppäimistökäyttäjille */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+}
+
+/* --- PalautePiste1: Digipalvelut --- */
+.portal-layout {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.portal-header {
+  margin-bottom: 24px;
+}
+
+.portal-header h1 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin-bottom: 8px;
+}
+
+.portal-header p {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--color-text-muted);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.palautepiste-slot {
+  grid-row: span 2;
+  display: flex;
+}
+
+.palautepiste-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 28px 20px;
+  background-color: var(--color-surface-tint);
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--color-primary);
+  text-align: center;
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.palautepiste-link:hover {
+  background-color: var(--color-surface-card);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(10, 61, 98, 0.1);
+}
+
+.palautepiste-logo {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  margin-bottom: 14px;
+}
+
+.palautepiste-cta {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.service-card {
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 132px;
+}
+
+.service-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.service-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-tint);
+  color: var(--color-primary);
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border);
+}
+
+.service-card h2 {
+  font-size: 1.125rem;
+  margin-bottom: 4px;
+}
+
+.service-card p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+.service-meta {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* --- Sivut 2–4: PalautePiste-kortti --- */
+.flow-card {
+  max-width: 580px;
+  margin: 24px auto 0;
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: 0 6px 24px rgba(10, 61, 98, 0.05);
+}
+
+.flow-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.flow-legend {
+  font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+  font-weight: 700;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.flow-heading {
+  font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+  margin-bottom: 18px;
+}
+
+.option-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-card);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.option-item:hover {
+  background-color: var(--color-surface-soft);
+  border-color: var(--color-border-strong);
+}
+
+.option-item.is-selected {
+  background-color: var(--color-surface-tint);
+  border-color: var(--color-border-strong);
+  font-weight: 600;
+}
+
+.option-item input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.field-label {
+  display: block;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+}
+
+.feedback-input {
+  width: 100%;
+  min-height: 170px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-surface-card);
+  resize: vertical;
+  margin-bottom: 22px;
+}
+
+.feedback-input:focus {
+  border-color: var(--color-border-strong);
+}
+
+/* Painikkeet ja linkkipainikkeet */
+.action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.action-btn--primary {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  border: 1px solid var(--color-primary);
+}
+
+.action-btn--primary:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.action-btn--secondary {
+  background-color: var(--color-surface-card);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+}
+
+.action-btn--secondary:hover {
+  background-color: var(--color-surface-tint);
+  border-color: var(--color-border-strong);
+}
+
+/* PalautePiste4: Kiitosnäkymä */
+.confirmation-view {
+  text-align: center;
+}
+
+.confirmation-heading {
+  font-size: clamp(1.3rem, 2.5vw, 1.55rem);
+  line-height: 1.35;
+  margin-bottom: 22px;
+}
+
+.confirmation-logo {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  padding: 4px;
+  background-color: var(--color-surface-tint);
+  margin: 0 auto 24px;
+}
+
+.confirmation-status {
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background-color: var(--color-surface-tint);
+  border: 1px solid var(--color-accent);
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Responsiivisuus */
+@media (max-width: 720px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .palautepiste-slot {
+    grid-row: auto;
+  }
+
+  .flow-card {
+    margin-top: 8px;
+    padding: 20px;
+  }
+}
+
+/* Sivu 2: Tarkennettu järjestelmäkenttä ("Jokin muu, mikä?") */
+.custom-system-box {
+  margin: -8px 0 24px;
+  padding: 16px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-soft);
+}
+
+.custom-system-label {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+}
+
+.custom-system-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background-color: var(--color-surface-card);
+}
+
+.custom-system-input:focus {
+  border-color: var(--color-border-strong);
+}
+
+/* Sivu 1: Pelkkä PalautePiste-aloitusnäkymä */
+.entry-layout {
+  min-height: calc(100vh - 72px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.entry-layout .palautepiste-link {
+  width: 100%;
+  max-width: 300px;
+  padding: 24px 20px;
+}

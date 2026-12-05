@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!-- Määrittää dokumentin HTML5-versioksi -->
+<html lang="fi">
+<head>
+  <!-- UTF-8-merkistö ääkkösiä ja erikoismerkkejä varten -->
+  <meta charset="UTF-8">
+  <!-- Skaalaa näkymän mobiili- ja työpöytänäytöille -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Sivun kuvaus selaimille ja hakukoneille -->
+  <meta name="description" content="Kirjoita ja lähetä palautteesi valitusta opintojärjestelmästä PalautePisteessä.">
+  <!-- Selaimen välilehdessä näkyvä otsikko -->
+  <title>Kirjoita palaute – PalautePiste</title>
+
+  <!-- Esiyhteydet Google Fonts -palvelimille ja fonttien lataus -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Liittää sivuston yhteisen tyylitiedoston -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Saavutettavuuslinkki: siirtää näppäimistö- ja ruudunlukijakäyttäjän suoraan pääsisältöön -->
+  <a href="#paasisalto" class="skip-link">Siirry pääsisältöön</a>
+
+  <!-- Sivun pääsisältöalue -->
+  <main id="paasisalto" class="flow-card">
+    <!-- Pääotsikko, jonka JavaScript päivittää URL-parametreista valitun järjestelmän mukaan -->
+    <h1 id="palaute-otsikko" class="flow-heading">Kirjoita palaute järjestelmästä: Peppi</h1>
+
+    <!-- Palautelomake -->
+    <form id="palautelomake">
+      <!-- Palautetekstikentän saavutettava nimilappu -->
+      <label for="palauteteksti" class="field-label">Palautteesi</label>
+      <!-- Monirivinen tekstikenttä vapaamuotoiselle palautteelle -->
+      <textarea
+        id="palauteteksti"
+        name="palaute"
+        class="feedback-input"
+        placeholder="Kirjoita palaute tähän"
+      ></textarea>
+
+      <!-- Lomakkeen toimintopainikkeet: kaksi lähetysvaihtoehtoa ja peruutuslinkki -->
+      <div class="action-stack">
+        <!-- Lähettää palautteen ja siirtää takaisin järjestelmän valintaan (sivu2.html) -->
+        <button type="submit" data-target="sivu2.html" class="action-btn action-btn--secondary">
+          Lähetä palaute ja anna palautetta toisesta järjestelmästä
+        </button>
+        <!-- Lähettää palautteen ja siirtää kiitosnäkymään (sivu4.html) -->
+        <button type="submit" data-target="sivu4.html" class="action-btn action-btn--primary">
+          Lähetä palaute ja sulje lomake
+        </button>
+        <!-- Oletus-href on index.html varalinkkinä; JavaScript ohjaa sivua 1 edeltävälle sivulle, jos se on tallennettu -->
+        <a href="index.html" id="peruuta-linkki" class="action-btn action-btn--secondary">Peruuta ja palaa aloitussivulle</a>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    // Haetaan peruutuslinkki DOMista
+    const peruutaLinkki = document.getElementById('peruuta-linkki');
+
+    if (peruutaLinkki) {
+      peruutaLinkki.addEventListener('click', (event) => {
+        // Haetaan sivulla 1 (index.html) istuntomuistiin tallennettu sivua 1 edeltävä sivu
+        const edeltavaSivuEnnenSivua1 = sessionStorage.getItem('edeltavaSivuEnnenSivua1');
+
+        // Jos edeltävä osoite löytyy, estetään oletussiirtymä index.html-sivulle
+        // ja siirrytään suoraan kyseiselle sivulle
+        if (edeltavaSivuEnnenSivua1) {
+          event.preventDefault();
+          window.location.href = edeltavaSivuEnnenSivua1;
+        }
+        // Jos tallennettua osoitetta ei ole, linkki siirtyy normaalisti href="index.html" mukaisesti
+      });
+    }
+  </script>
+
+  <script>
+    // Luetaan URL-kyselyparametrit (esim. ?jarjestelma=Moodle tai ?jarjestelma=Jokin+muu&muu_jarjestelma=Tuudo)
+    const params = new URLSearchParams(window.location.search);
+    const valittuJarjestelma = params.get('jarjestelma');
+    const muuJarjestelma = params.get('muu_jarjestelma');
+    const otsikko = document.getElementById('palaute-otsikko');
+    const lomake = document.getElementById('palautelomake');
+
+    // Valitaan otsikossa näytettävä nimi: jos valittu on "Jokin muu" ja tarkennettu nimi on annettu, käytetään sitä;
+    // muussa tapauksessa käytetään valittua järjestelmää
+    const naytettavaNimi =
+      valittuJarjestelma === 'Jokin muu' && muuJarjestelma && muuJarjestelma.trim() !== ''
+        ? muuJarjestelma.trim()
+        : valittuJarjestelma;
+
+    // Päivitetään lomakkeen otsikko, jos järjestelmän nimi saatiin selville
+    if (naytettavaNimi) {
+      otsikko.textContent = 'Kirjoita palaute järjestelmästä: ' + naytettavaNimi;
+    }
+
+    // Käsitellään lomakkeen lähetys valitun lähetyspainikkeen data-target-osoitteen perusteella
+    lomake.addEventListener('submit', (event) => {
+      // Estetään oletuslähetys, jotta siirtymä voidaan ohjata painikkeen kohdesivulle
+      event.preventDefault();
+      // Selvitetään, kumpaa lähetyspainiketta painettiin
+      const submitter = event.submitter;
+      // Haetaan kohdesivu painikkeen data-target-määritteestä (oletuksena sivu4.html)
+      const kohdeSivu = submitter && submitter.dataset.target ? submitter.dataset.target : 'sivu4.html';
+      // Siirrytään valitulle kohdesivulle
+      window.location.href = kohdeSivu;
+    });
+  </script>
+</body>
+</html>

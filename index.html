@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!-- Määrittää dokumentin HTML5-versioksi -->
+<html lang="fi">
+<head>
+  <!-- Merkistöksi UTF-8, jotta ääkköset ja erikoismerkit näkyvät oikein -->
+  <meta charset="UTF-8">
+  <!-- Skaalaa näkymän mobiili- ja työpöytänäytöille responsiivisesti -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Hakukoneille ja selaimille näkyvä sivun kuvaus -->
+  <meta name="description" content="Avaa PalautePiste ja anna palautetta opintojen järjestelmistä.">
+  <!-- Selaimen välilehdessä näkyvä otsikko -->
+  <title>PalautePiste – CampusConnect</title>
+
+  <!-- Esiyhteydet Google Fonts -palvelimille fonttien latauksen nopeuttamiseksi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Lataa Inter- ja Plus Jakarta Sans -fontit eri painoilla -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Liittää sivuston yhteisen tyylitiedoston -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Saavutettavuuslinkki, jolla näppäimistö- ja ruudunlukijakäyttäjä voi hypätä suoraan pääsisältöön -->
+  <a href="#paasisalto" class="skip-link">Siirry pääsisältöön</a>
+
+  <!-- Sivun pääsisältöalue, johon hyppylinkki kohdistuu -->
+  <main id="paasisalto" class="entry-layout">
+    <!-- Koko aloituskortin kattava linkki, joka siirtää käyttäjän sivulle 2 -->
+    <a href="sivu2.html" class="palautepiste-link" aria-label="Avaa PalautePiste">
+      <!-- PalautePiste-logo saavutettavalla alt-tekstillä ja suositelluilla mitoilla -->
+      <img
+        src="PalautePisteLogo.jpg"
+        alt="PalautePiste-logo: puhekupla, vihreä tarkistusmerkki ja teksti PalautePiste Anna palautetta!"
+        width="300"
+        height="300"
+        decoding="async"
+        class="palautepiste-logo"
+      >
+      <!-- Näkyvä toimintateksti logon alla -->
+      <span class="palautepiste-cta">Avaa PalautePiste</span>
+    </a>
+  </main>
+
+  <script>
+    // Tarkistaa, että käyttäjä on tullut sivulle joltakin toiselta sivulta (ei suoraan tai samasta osoitteesta)
+    if (document.referrer && document.referrer !== window.location.href) {
+      // Tallentaa sivua 1 edeltävän sivun osoitteen istuntomuistiin (sessionStorage),
+      // jotta seuraavien sivujen peruutuspainikkeet voivat palata siihen myöhemmin
+      sessionStorage.setItem('edeltavaSivuEnnenSivua1', document.referrer);
+    }
+  </script>
+</body>
+</html>

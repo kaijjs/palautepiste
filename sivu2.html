@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<!-- Määrittää dokumentin HTML5-versioksi -->
+<html lang="fi">
+<head>
+  <!-- UTF-8-merkistö ääkkösiä ja erikoismerkkejä varten -->
+  <meta charset="UTF-8">
+  <!-- Skaalaa näkymän mobiili- ja työpöytänäytöille -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Sivun kuvaus selaimille ja hakukoneille -->
+  <meta name="description" content="Valitse järjestelmä, josta haluat antaa palautetta PalautePisteessä.">
+  <!-- Selaimen välilehdessä näkyvä otsikko -->
+  <title>Valitse järjestelmä – PalautePiste</title>
+
+  <!-- Esiyhteydet Google Fonts -palvelimille ja fonttien lataus -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Liittää sivuston yhteisen tyylitiedoston -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Saavutettavuuslinkki: siirtää näppäimistö- ja ruudunlukijakäyttäjän suoraan pääsisältöön -->
+  <a href="#paasisalto" class="skip-link">Siirry pääsisältöön</a>
+
+  <!-- Sivun pääsisältöalue -->
+  <main id="paasisalto" class="flow-card">
+    <!-- Järjestelmän valintalomake, joka lähettää valinnan GET-parametreina sivulle 3 -->
+    <form id="valintalomake" action="sivu3.html" method="get">
+      <fieldset class="flow-fieldset">
+        <!-- Lomakeryhmän pääkysymys -->
+        <legend class="flow-legend">Mistä järjestelmästä haluat antaa palautetta? Valitse yksi.</legend>
+
+        <!-- Lista vaihtoehdoista; jokainen vaihtoehto on yksittäinen radiopainike -->
+        <ul class="option-list">
+          <li>
+            <!-- Ensimmäinen vaihtoehto on oletuksena valittuna (checked ja is-selected) -->
+            <label class="option-item is-selected">
+              <input type="radio" name="jarjestelma" value="Peppi" checked>
+              <span>Peppi</span>
+            </label>
+          </li>
+          <li>
+            <label class="option-item">
+              <input type="radio" name="jarjestelma" value="HOPS">
+              <span>HOPS</span>
+            </label>
+          </li>
+          <li>
+            <label class="option-item">
+              <input type="radio" name="jarjestelma" value="Moodle">
+              <span>Moodle</span>
+            </label>
+          </li>
+          <li>
+            <label class="option-item">
+              <input type="radio" name="jarjestelma" value="Sähköposti">
+              <span>Sähköposti</span>
+            </label>
+          </li>
+          <li>
+            <label class="option-item">
+              <input type="radio" name="jarjestelma" value="Teams">
+              <span>Teams</span>
+            </label>
+          </li>
+          <li>
+            <label class="option-item">
+              <input type="radio" name="jarjestelma" value="Zoom">
+              <span>Zoom</span>
+            </label>
+          </li>
+          <li>
+            <label class="option-item">
+              <input type="radio" name="jarjestelma" value="Haaga-Helian internetsivut">
+              <span>Haaga-Helian internetsivut</span>
+            </label>
+          </li>
+          <li>
+            <label class="option-item">
+              <!-- Erillinen id "jarjestelma-muu" mahdollistaa lisäkentän näyttämisen valittaessa -->
+              <input type="radio" id="jarjestelma-muu" name="jarjestelma" value="Jokin muu">
+              <span>Jokin muu, mikä?</span>
+            </label>
+          </li>
+        </ul>
+
+        <!-- Piilotettu lisäkenttä (hidden), joka avautuu kun "Jokin muu, mikä?" on valittu -->
+        <div id="muu-jarjestelma-kentta" class="custom-system-box" hidden>
+          <label for="tarkennettu-jarjestelma" class="custom-system-label">
+            Tarkenna järjestelmän nimi (pakollinen)
+          </label>
+          <input
+            type="text"
+            id="tarkennettu-jarjestelma"
+            name="muu_jarjestelma"
+            class="custom-system-input"
+            placeholder="Esim. Tuudo tai kirjaston palvelu"
+          >
+        </div>
+      </fieldset>
+
+      <!-- Lomakkeen toimintopainikkeet: eteneminen ja peruutus -->
+      <div class="action-stack">
+        <button type="submit" class="action-btn action-btn--primary">Jatka palautelomakkeelle</button>
+        <!-- Oletus-href on index.html varalinkkinä; JavaScript ohjaa sivua 1 edeltävälle sivulle, jos se on tallennettu -->
+        <a href="index.html" id="peruuta-linkki" class="action-btn action-btn--secondary">Peruuta ja palaa aloitussivulle</a>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    // Haetaan peruutuslinkki DOMista
+    const peruutaLinkki = document.getElementById('peruuta-linkki');
+
+    if (peruutaLinkki) {
+      peruutaLinkki.addEventListener('click', (event) => {
+        // Haetaan sivulla 1 (index.html) istuntomuistiin tallennettu edeltävä sivu
+        const edeltavaSivuEnnenSivua1 = sessionStorage.getItem('edeltavaSivuEnnenSivua1');
+
+        // Jos sivua 1 edeltävä osoite on tallennettu, estetetään oletussiirtymä index.html-sivulle
+        // ja siirrytään suoraan kyseiselle edeltävälle sivulle
+        if (edeltavaSivuEnnenSivua1) {
+          event.preventDefault();
+          window.location.href = edeltavaSivuEnnenSivua1;
+        }
+        // Jos tallennettua osoitetta ei ole (esim. avattu suoraan), linkki toimii normaalisti href="index.html" mukaisesti
+      });
+    }
+  </script>
+
+  <script>
+    // Haetaan valintapainikkeet, rivielementit ja "Jokin muu" -lisäkentän osat
+    const radioInputs = document.querySelectorAll('input[name="jarjestelma"]');
+    const optionItems = document.querySelectorAll('.option-item');
+    const muuRadio = document.getElementById('jarjestelma-muu');
+    const muuKenttaBox = document.getElementById('muu-jarjestelma-kentta');
+    const muuSyote = document.getElementById('tarkennettu-jarjestelma');
+
+    // Päivittää valitun rivin korostuksen ja "Jokin muu" -tekstikentän näkyvyyden/pakollisuuden
+    function paivitaNakyma() {
+      optionItems.forEach((item) => {
+        const input = item.querySelector('input[type="radio"]');
+        // Lisää tai poistaa "is-selected"-luokan sen mukaan, onko rivin radiopainike valittu
+        item.classList.toggle('is-selected', Boolean(input && input.checked));
+      });
+
+      // Tarkistaa, onko "Jokin muu" valittuna
+      const onMuuValittu = Boolean(muuRadio && muuRadio.checked);
+      // Näyttää lisäkentän vain, kun "Jokin muu" on valittu
+      muuKenttaBox.hidden = !onMuuValittu;
+      // Tekee tarkennetun nimen syöttämisestä pakollista vain "Jokin muu" -valinnalla
+      muuSyote.required = onMuuValittu;
+
+      if (onMuuValittu) {
+        // Siirtää kohdistuksen suoraan tekstikenttään helpottaakseen täyttämistä
+        muuSyote.focus();
+      } else {
+        // Tyhjentää kentän, jos käyttäjä vaihtaa takaisin valmiiseen järjestelmään
+        muuSyote.value = '';
+      }
+    }
+
+    // Kuuntelee radiopainikkeiden muutoksia ja päivittää näkymän aina valinnan vaihtuessa
+    radioInputs.forEach((input) => {
+      input.addEventListener('change', paivitaNakyma);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!-- Määrittää dokumentin HTML5-versioksi -->
+<html lang="fi">
+<head>
+  <!-- UTF-8-merkistö ääkkösiä ja erikoismerkkejä varten -->
+  <meta charset="UTF-8">
+  <!-- Skaalaa näkymän mobiili- ja työpöytänäytöille -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Sivun kuvaus selaimille ja hakukoneille -->
+  <meta name="description" content="Vahvistus palautteen lähettämisestä PalautePisteen kautta.">
+  <!-- Selaimen välilehdessä näkyvä otsikko -->
+  <title>Kiitos palautteesta – PalautePiste</title>
+
+  <!-- Esiyhteydet Google Fonts -palvelimille ja fonttien lataus -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Liittää sivuston yhteisen tyylitiedoston -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Saavutettavuuslinkki: siirtää näppäimistö- ja ruudunlukijakäyttäjän suoraan pääsisältöön -->
+  <a href="#paasisalto" class="skip-link">Siirry pääsisältöön</a>
+
+  <!-- Sivun pääsisältöalue kiitos- ja vahvistusnäkymälle -->
+  <main id="paasisalto" class="flow-card confirmation-view">
+    <!-- Visuaalinen tilamerkki, joka kertoo palautteen tulleen lähetetyksi -->
+    <span class="confirmation-status">Palaute lähetetty</span>
+    <!-- Kiitosotsikko ja ohje lomakkeen sulkemisesta -->
+    <h1 class="confirmation-heading">Kiitos palautteestasi!<br>Voit nyt sulkea lomakkeen.</h1>
+
+    <!-- PalautePiste-logo varmistamassa brändi-ilmeen jatkuvuuden lopussa -->
+    <img
+      src="PalautePisteLogo.jpg"
+      alt="PalautePisteLogo"
+      width="300"
+      height="300"
+      decoding="async"
+      class="confirmation-logo"
+    >
+
+    <!-- Toimintopainike: oletus-href on index.html varalinkkinä; JavaScript ohjaa sivua 1 edeltävälle sivulle, jos se on tallennettu -->
+    <div class="action-stack">
+      <a href="index.html" id="sulje-linkki" class="action-btn action-btn--primary">Sulje lomake</a>
+    </div>
+  </main>
+
+  <script>
+    // Haetaan "Sulje lomake" -linkki DOMista
+    const suljeLinkki = document.getElementById('sulje-linkki');
+
+    if (suljeLinkki) {
+      suljeLinkki.addEventListener('click', (event) => {
+        // Haetaan sivulla 1 (index.html) istuntomuistiin tallennettu sivua 1 edeltävä sivu
+        const edeltavaSivuEnnenSivua1 = sessionStorage.getItem('edeltavaSivuEnnenSivua1');
+
+        // Jos edeltävä osoite löytyy, estetään oletussiirtymä index.html-sivulle
+        // ja siirrytään suoraan kyseiselle sivulle
+        if (edeltavaSivuEnnenSivua1) {
+          event.preventDefault();
+          window.location.href = edeltavaSivuEnnenSivua1;
+        }
+        // Jos tallennettua osoitetta ei ole, linkki siirtyy normaalisti href="index.html" mukaisesti
+      });
+    }
+  </script>
+</body>
+</html>
